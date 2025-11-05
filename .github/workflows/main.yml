@@ -1,10 +1,8 @@
 name: RDP
 
-
 on:
 
   workflow_dispatch:
-
 
 jobs:
 
@@ -13,7 +11,6 @@ jobs:
     runs-on: windows-latest
 
     timeout-minutes: 3600
-
 
     steps:
 
@@ -35,7 +32,6 @@ jobs:
 
                              -Name "SecurityLayer" -Value 0 -Force
 
-
           # Remove any existing rule with the same name to avoid duplication
 
           netsh advfirewall firewall delete rule name="RDP-Tailscale"
@@ -48,11 +44,9 @@ jobs:
 
             dir=in action=allow protocol=TCP localport=3389
 
-
           # (Optional) Restart the Remote Desktop service to ensure changes take effect
 
           Restart-Service -Name TermService -Force
-
 
       - name: Create RDP User with Secure Password
 
@@ -108,7 +102,6 @@ jobs:
 
           }
 
-
       - name: Install Tailscale
 
         run: |
@@ -124,7 +117,6 @@ jobs:
           Start-Process msiexec.exe -ArgumentList "/i", "`"$installerPath`"", "/quiet", "/norestart" -Wait
 
           Remove-Item $installerPath -Force
-
 
       - name: Establish Tailscale Connection
 
@@ -188,7 +180,6 @@ jobs:
 
           Write-Host "TCP connectivity successful!"
 
-
       - name: Maintain Connection
 
         run: |
@@ -214,3 +205,4 @@ jobs:
               Start-Sleep -Seconds 300
 
           }
+
